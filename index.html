@@ -1,13 +1,760 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
+
+    <!-- ========================================================= -->
+    <!--                  CONFIGURACIÓN DEL DOCUMENTO              -->
+    <!-- ========================================================= -->
+
     <meta charset="UTF-8">
+
+    <!-- Hace que la página sea responsive -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proyecto Universitario Curso CSS Avanzado</title>
+
+    <!-- Nombre que aparece en la pestaña -->
+    <title>TechNova Store</title>
+
+    <!-- ========================================================= -->
+    <!--                    TAILWIND CSS                           -->
+    <!-- Framework CSS utilizado en todo el proyecto               -->
+    <!-- ========================================================= -->
+
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        /* Fuente de toda la página */
+
+        body{
+            font-family:'Poppins',sans-serif;
+            scroll-behavior:smooth;
+        }
+
+        /* Animación de aparición */
+
+        @keyframes aparecer{
+
+            from{
+
+                opacity:0;
+                transform:translateY(40px);
+
+            }
+
+            to{
+
+                opacity:1;
+                transform:translateY(0);
+
+            }
+
+        }
+
+        .animar{
+
+            animation:aparecer 1s ease;
+
+        }
+
+    </style>
+
 </head>
-<body>
-    <h1 class="text-3xl font-bold">HOLA UTP</h1>
+
+<body class="bg-gray-100 text-gray-800">
+
+<!-- ========================================================= -->
+<!-- HEADER                                                    -->
+<!-- Contiene el logo y el menú principal                      -->
+<!-- ========================================================= -->
+
+<header class="bg-slate-900 shadow-lg sticky top-0 z-50">
+
+    <!--
+        max-w-7xl -> ancho máximo
+        mx-auto -> centra el contenido
+        px-8 -> espacio horizontal
+        py-4 -> espacio vertical
+    -->
+
+    <div class="max-w-7xl mx-auto px-8 py-4">
+
+        <!--
+            flex -> coloca elementos en una fila
+            justify-between -> separa logo y menú
+            items-center -> centra verticalmente
+        -->
+
+        <div class="flex justify-between items-center">
+
+            <!-- LOGO -->
+
+            <div>
+
+                <h1 class="text-4xl font-bold text-cyan-400">
+
+                     TechNova Store
+
+                </h1>
+
+                <p class="text-white">
+
+                    Tecnología al mejor precio
+
+                </p>
+
+            </div>
+
+            <!-- MENÚ -->
+
+            <nav>
+
+                <ul class="hidden md:flex gap-8 text-white font-semibold">
+
+                    <li><a href="#inicio" class="hover:text-cyan-400 duration-300">Inicio</a></li>
+
+                    <li><a href="#acerca" class="hover:text-cyan-400 duration-300">Acerca</a></li>
+
+                    <li><a href="#servicios" class="hover:text-cyan-400 duration-300">Servicios</a></li>
+
+                    <li><a href="#galeria" class="hover:text-cyan-400 duration-300">Galería</a></li>
+
+                    <li><a href="#testimonios" class="hover:text-cyan-400 duration-300">Testimonios</a></li>
+
+                    <li><a href="#faq" class="hover:text-cyan-400 duration-300">FAQ</a></li>
+
+                    <li><a href="#contacto" class="hover:text-cyan-400 duration-300">Contacto</a></li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- ========================================================= -->
+<!-- HERO                                                      -->
+<!-- Banner principal                                          -->
+<!-- ========================================================= -->
+
+<section id="inicio" class="bg-gradient-to-r from-slate-900 via-blue-900 to-cyan-900">
+
+    <div class="max-w-7xl mx-auto px-8 py-24">
+
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+
+            <!-- TEXTO -->
+
+            <div class="animar">
+
+                <h2 class="text-6xl font-bold text-white leading-tight">
+
+                    La Tecnología del Futuro Está Aquí
+
+                </h2>
+
+                <p class="text-gray-200 mt-6 text-lg">
+
+                    Encuentra laptops, celulares, audífonos, accesorios gamer y mucho más
+                    con descuentos exclusivos.
+
+                </p>
+
+                <div class="mt-8 flex gap-4">
+
+                    <a href="#servicios"
+                        class="bg-cyan-400 text-black px-8 py-4 rounded-xl font-bold hover:scale-105 duration-300">
+
+                        Comprar Ahora
+
+                    </a>
+
+                    <a href="#galeria"
+                        class="border border-white text-white px-8 py-4 rounded-xl hover:bg-white hover:text-black duration-300">
+
+                        Ver Productos
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- IMAGEN -->
+
+            <div class="animar">
+
+                <img
+                    src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900"
+                    alt="Tecnología"
+                    class="rounded-3xl shadow-2xl">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- ACERCA DE                                                 -->
+<!-- Información de la empresa                                 -->
+<!-- ========================================================= -->
+
+<section id="acerca" class="py-24 bg-white">
+
+    <div class="max-w-7xl mx-auto px-8">
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+
+            <img
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900"
+                alt="Empresa"
+                class="rounded-2xl shadow-xl">
+
+            <div>
+
+                <h2 class="text-4xl font-bold text-slate-900">
+
+                    ¿Quiénes Somos?
+
+                </h2>
+
+                <p class="mt-6 text-lg text-gray-600">
+
+                    TechNova Store es una tienda tecnológica dedicada a ofrecer productos de
+                    alta calidad para estudiantes, profesionales y gamers. Nuestro objetivo
+                    es brindar innovación, garantía y el mejor servicio al cliente.
+
+                </p>
+
+                <div class="grid grid-cols-2 gap-6 mt-8">
+
+                    <div class="bg-cyan-100 rounded-xl p-6 text-center">
+
+                        <h3 class="text-4xl font-bold text-cyan-700">
+
+                            10+
+
+                        </h3>
+
+                        <p>Años de experiencia</p>
+
+                    </div>
+
+                    <div class="bg-blue-100 rounded-xl p-6 text-center">
+
+                        <h3 class="text-4xl font-bold text-blue-700">
+
+                            5000+
+
+                        </h3>
+
+                        <p>Clientes satisfechos</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- SERVICIOS                                                 -->
+<!-- Muestra los principales servicios y características       -->
+<!-- ========================================================= -->
+
+<section id="servicios" class="py-24 bg-gray-100">
+
+    <div class="max-w-7xl mx-auto px-8">
+
+        <!-- Título de la sección -->
+        <div class="text-center mb-16">
+
+            <h2 class="text-5xl font-bold text-slate-900">
+                Nuestros Servicios
+            </h2>
+
+            <p class="mt-4 text-gray-600">
+                Todo lo que necesitas para mantenerte conectado con la mejor tecnología.
+            </p>
+
+        </div>
+
+        <!--
+            grid -> Activa CSS Grid.
+            md:grid-cols-3 -> En pantallas medianas muestra 3 columnas.
+            gap-8 -> Espacio entre las tarjetas.
+        -->
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <!-- TARJETA 1 -->
+
+            <div class="bg-white rounded-2xl shadow-lg p-8 hover:-translate-y-2 hover:shadow-2xl duration-300">
+
+                <i class="bi bi-laptop text-6xl text-cyan-500"></i>
+
+                <h3 class="text-2xl font-bold mt-5">
+                    Laptops
+                </h3>
+
+                <p class="mt-4 text-gray-600">
+                    Equipos para estudiantes, profesionales y gamers con garantía oficial.
+                </p>
+
+            </div>
+
+            <!-- TARJETA 2 -->
+
+            <div class="bg-white rounded-2xl shadow-lg p-8 hover:-translate-y-2 hover:shadow-2xl duration-300">
+
+                <i class="bi bi-phone text-6xl text-blue-600"></i>
+
+                <h3 class="text-2xl font-bold mt-5">
+                    Smartphones
+                </h3>
+
+                <p class="mt-4 text-gray-600">
+                    Los últimos modelos de Samsung, Apple, Xiaomi y Motorola.
+                </p>
+
+            </div>
+
+            <!-- TARJETA 3 -->
+
+            <div class="bg-white rounded-2xl shadow-lg p-8 hover:-translate-y-2 hover:shadow-2xl duration-300">
+
+                <i class="bi bi-headphones text-6xl text-purple-600"></i>
+
+                <h3 class="text-2xl font-bold mt-5">
+                    Accesorios Gamer
+                </h3>
+
+                <p class="mt-4 text-gray-600">
+                    Teclados mecánicos, mouse gamer, audífonos RGB y mucho más.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- GALERÍA                                                   -->
+<!-- Productos destacados organizados con Grid                -->
+<!-- ========================================================= -->
+
+<section id="galeria" class="py-24 bg-white">
+
+    <div class="max-w-7xl mx-auto px-8">
+
+        <div class="text-center mb-16">
+
+            <h2 class="text-5xl font-bold">
+                Productos Destacados
+            </h2>
+
+            <p class="text-gray-600 mt-4">
+                Explora algunos de nuestros productos más vendidos.
+            </p>
+
+        </div>
+
+        <!-- Grid responsive de imágenes -->
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <img src="https://images.unsplash.com/photo-1517336714739-489689fd1ca8?w=800"
+                alt="Laptop"
+                class="rounded-2xl shadow-lg hover:scale-105 duration-300">
+
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800"
+                alt="Celular"
+                class="rounded-2xl shadow-lg hover:scale-105 duration-300">
+
+            <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=800"
+                alt="Audífonos"
+                class="rounded-2xl shadow-lg hover:scale-105 duration-300">
+
+            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=800"
+                alt="Teclado Gamer"
+                class="rounded-2xl shadow-lg hover:scale-105 duration-300">
+
+            <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=800"
+                alt="Monitor"
+                class="rounded-2xl shadow-lg hover:scale-105 duration-300">
+
+            <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=800"
+                alt="Mouse Gamer"
+                class="rounded-2xl shadow-lg hover:scale-105 duration-300">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- TESTIMONIOS                                               -->
+<!-- Opiniones de nuestros clientes                            -->
+<!-- ========================================================= -->
+
+<section id="testimonios" class="py-24 bg-slate-900">
+
+    <div class="max-w-7xl mx-auto px-8">
+
+        <div class="text-center text-white mb-16">
+
+            <h2 class="text-5xl font-bold">
+
+                Lo que dicen nuestros clientes
+
+            </h2>
+
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <!-- Testimonio 1 -->
+
+            <div class="bg-white rounded-2xl p-8 shadow-lg">
+
+                <h3 class="font-bold text-xl">
+
+                    Carlos Mendoza
+
+                </h3>
+
+                <p class="text-yellow-500 text-xl mt-2">
+
+                    ⭐⭐⭐⭐⭐
+
+                </p>
+
+                <p class="mt-4 text-gray-600">
+
+                    Excelente atención y productos originales. Compré una laptop y llegó en perfecto estado.
+
+                </p>
+
+            </div>
+
+            <!-- Testimonio 2 -->
+
+            <div class="bg-white rounded-2xl p-8 shadow-lg">
+
+                <h3 class="font-bold text-xl">
+
+                    Andrea López
+
+                </h3>
+
+                <p class="text-yellow-500 text-xl mt-2">
+
+                    ⭐⭐⭐⭐⭐
+
+                </p>
+
+                <p class="mt-4 text-gray-600">
+
+                    Los precios son muy competitivos y la atención fue muy rápida.
+
+                </p>
+
+            </div>
+
+            <!-- Testimonio 3 -->
+
+            <div class="bg-white rounded-2xl p-8 shadow-lg">
+
+                <h3 class="font-bold text-xl">
+
+                    Luis Ramírez
+
+                </h3>
+
+                <p class="text-yellow-500 text-xl mt-2">
+
+                    ⭐⭐⭐⭐⭐
+
+                </p>
+
+                <p class="mt-4 text-gray-600">
+
+                    Recomiendo totalmente TechNova Store por su garantía y excelente servicio.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- FAQ                                                       -->
+<!-- Preguntas frecuentes utilizando el componente <details>.  -->
+<!-- No necesita JavaScript y es accesible.                    -->
+<!-- ========================================================= -->
+
+<section id="faq" class="py-24 bg-gray-100">
+
+    <div class="max-w-5xl mx-auto px-8">
+
+        <div class="text-center mb-16">
+
+            <h2 class="text-5xl font-bold text-slate-900">
+                Preguntas Frecuentes
+            </h2>
+
+            <p class="text-gray-600 mt-4">
+                Resolvemos las dudas más comunes de nuestros clientes.
+            </p>
+
+        </div>
+
+        <!-- Pregunta 1 -->
+        <details class="bg-white rounded-xl shadow-md p-5 mb-5">
+            <summary class="font-bold cursor-pointer">
+                ¿Todos los productos tienen garantía?
+            </summary>
+
+            <p class="mt-4 text-gray-600">
+                Sí. Todos nuestros productos cuentan con garantía oficial del fabricante.
+            </p>
+        </details>
+
+        <!-- Pregunta 2 -->
+        <details class="bg-white rounded-xl shadow-md p-5 mb-5">
+            <summary class="font-bold cursor-pointer">
+                ¿Realizan envíos a todo el Perú?
+            </summary>
+
+            <p class="mt-4 text-gray-600">
+                Sí. Realizamos envíos seguros a nivel nacional.
+            </p>
+        </details>
+
+        <!-- Pregunta 3 -->
+        <details class="bg-white rounded-xl shadow-md p-5 mb-5">
+            <summary class="font-bold cursor-pointer">
+                ¿Qué métodos de pago aceptan?
+            </summary>
+
+            <p class="mt-4 text-gray-600">
+                Aceptamos Visa, Mastercard, Yape, Plin y transferencias bancarias.
+            </p>
+        </details>
+
+        <!-- Pregunta 4 -->
+        <details class="bg-white rounded-xl shadow-md p-5">
+            <summary class="font-bold cursor-pointer">
+                ¿Puedo devolver un producto?
+            </summary>
+
+            <p class="mt-4 text-gray-600">
+                Sí. Puedes solicitar cambios o devoluciones según nuestras políticas de garantía.
+            </p>
+        </details>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- CONTACTO                                                  -->
+<!-- Formulario para que el cliente se comunique.              -->
+<!-- ========================================================= -->
+
+<section id="contacto" class="py-24 bg-white">
+
+    <div class="max-w-4xl mx-auto px-8">
+
+        <div class="text-center mb-16">
+
+            <h2 class="text-5xl font-bold">
+                Contáctanos
+            </h2>
+
+            <p class="text-gray-600 mt-4">
+                ¿Tienes alguna consulta? Escríbenos.
+            </p>
+
+        </div>
+
+        <form class="space-y-6">
+
+            <!-- Nombre -->
+            <div>
+
+                <label class="font-semibold">
+                    Nombre
+                </label>
+
+                <input
+                    type="text"
+                    placeholder="Ingrese su nombre"
+                    class="w-full border rounded-xl p-4 mt-2 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+
+            </div>
+
+            <!-- Correo -->
+            <div>
+
+                <label class="font-semibold">
+                    Correo Electrónico
+                </label>
+
+                <input
+                    type="email"
+                    placeholder="correo@ejemplo.com"
+                    class="w-full border rounded-xl p-4 mt-2 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+
+            </div>
+
+            <!-- Asunto -->
+            <div>
+
+                <label class="font-semibold">
+                    Asunto
+                </label>
+
+                <input
+                    type="text"
+                    placeholder="Escriba el asunto"
+                    class="w-full border rounded-xl p-4 mt-2 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+
+            </div>
+
+            <!-- Mensaje -->
+            <div>
+
+                <label class="font-semibold">
+                    Mensaje
+                </label>
+
+                <textarea
+                    rows="6"
+                    placeholder="Escriba aquí su mensaje..."
+                    class="w-full border rounded-xl p-4 mt-2 focus:outline-none focus:ring-2 focus:ring-cyan-500"></textarea>
+
+            </div>
+
+            <!-- Botón -->
+            <button
+                class="bg-cyan-500 hover:bg-cyan-600 text-white px-8 py-4 rounded-xl font-bold duration-300">
+
+                Enviar Mensaje
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- FOOTER                                                    -->
+<!-- Información de contacto y enlaces rápidos.                -->
+<!-- ========================================================= -->
+
+<footer class="bg-slate-900 text-white py-12">
+
+    <div class="max-w-7xl mx-auto px-8">
+
+        <div class="grid md:grid-cols-3 gap-10">
+
+            <!-- Empresa -->
+            <div>
+
+                <h2 class="text-3xl font-bold text-cyan-400">
+                    TechNova Store
+                </h2>
+
+                <p class="mt-4 text-gray-300">
+                    Tu tienda tecnológica de confianza.
+                </p>
+
+            </div>
+
+            <!-- Contacto -->
+            <div>
+
+                <h3 class="text-xl font-bold mb-4">
+                    Contacto
+                </h3>
+
+                <p> Lima, Perú</p>
+
+                <p> +51 999 999 999</p>
+
+                <p>contacto@technovastore.com</p>
+
+            </div>
+
+            <!-- Redes -->
+            <div>
+
+                <h3 class="text-xl font-bold mb-4">
+                    Síguenos
+                </h3>
+
+                <div class="flex gap-5 text-3xl">
+
+                    <i class="bi bi-facebook hover:text-cyan-400 cursor-pointer"></i>
+
+                    <i class="bi bi-instagram hover:text-cyan-400 cursor-pointer"></i>
+
+                    <i class="bi bi-twitter-x hover:text-cyan-400 cursor-pointer"></i>
+
+                    <i class="bi bi-youtube hover:text-cyan-400 cursor-pointer"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr class="my-8 border-gray-700">
+
+        <p class="text-center text-gray-400">
+
+            © 2026 TechNova Store | Todos los derechos reservados.
+
+        </p>
+
+    </div>
+
+</footer>
+
+<!-- ========================================================= -->
+<!-- FIN DEL BODY                                              -->
+<!-- ========================================================= -->
+<script src="js/app.js"></script>
 </body>
-<script src="js/main.js"></script>
+
 </html>
