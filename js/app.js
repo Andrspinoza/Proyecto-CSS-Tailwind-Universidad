@@ -3,6 +3,13 @@ const mobileMenu = document.getElementById("mobile-menu");
 const contactForm = document.getElementById("contact-form");
 const formMessage = document.getElementById("form-message");
 const currentYear = document.getElementById("current-year");
+const loader = document.getElementById("loader");
+
+if (loader) {
+    window.addEventListener("load", function () {
+        loader.classList.add("hidden");
+    });
+}
 
 function closeMobileMenu() {
     mobileMenu.classList.add("hidden");
