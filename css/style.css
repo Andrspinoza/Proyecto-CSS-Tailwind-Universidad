@@ -1,0 +1,31 @@
+html {
+    scroll-behavior: smooth;
+}
+
+section {
+    scroll-margin-top: 5rem;
+}
+
+.pulso-tecnico {
+    animation: pulso-tecnico 2.8s ease-in-out infinite;
+}
+
+@keyframes pulso-tecnico {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .pulso-tecnico {
+        animation: none;
+    }
+}
